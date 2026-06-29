@@ -1,0 +1,104 @@
+\documentclass[a4paper,oneside]{ReviewResponse}
+
+% Math, table, and figure packages commonly used in responses.
+\usepackage{amsmath,amsfonts,amssymb,amsthm}
+\usepackage{mathrsfs}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{bm}
+\usepackage{makecell}
+\usepackage{xspace}
+\usepackage{iftex}
+\ifPDFTeX
+	\usepackage[UTF8,fontset=none]{ctex} % pdfLaTeX compatibility.
+\else
+	\usepackage{ctex} % Chinese support for XeLaTeX.
+\fi
+\usepackage{threeparttable}
+
+% Hyperlinks and references.
+% Compile order: LaTeX engine -> Biber -> LaTeX engine -> LaTeX engine.
+\usepackage[colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue]{hyperref}
+
+% cleveref must be loaded after hyperref.
+\usepackage{cleveref}
+\crefname{figure}{Fig.}{Figs.}
+\crefname{equation}{}{}
+\Crefname{equation}{}{}
+\crefname{table}{Table}{Tables}
+
+% Bibliography database.
+\addbibresource{ref.bib}
+
+% Response text helpers.
+\usepackage{color}
+\newcommand{\bl}[1]{\textcolor{blue}{#1}}
+\newenvironment{blueblock}{\color{blue}}{}
+
+\hypersetup{hidelinks,pdfstartview=Fit,breaklinks=true}
+
+\title{Authors' response to the review of paper\\ YOUR TITLE OR MANUSCRIPT NUMBER HERE}
+
+% Avoid warnings from editors that scan commands before class definitions.
+\providecommand{\OverallComment}{}
+\providecommand{\printsubbib}{}
+\providecommand{\CommentBox}{}
+\providecommand{\bluetext}{}
+\providecommand{\ReplyTarget}{}
+\makeatletter
+\@ifundefined{reference}{%
+	\newenvironment{reference}{}{}%
+}{}
+\makeatother
+
+\begin{document}
+
+\maketitle
+\PaperDeta{Your Paper Title}{Your Manuscript Number}
+\vspace{-5em}
+
+% ---------------------------------------------------------------------------
+% Editor response
+% ---------------------------------------------------------------------------
+\ReplyTarget{Editor}
+\OverallComment{Overall comment from the editor.}
+
+\bluetext{Thank you for handling our manuscript and for the helpful summary.}
+
+% --- Comment 1 --------------------------------------------------------------
+\CommentBox{Comment 1:}{Please clarify the contribution and cite the related work.}
+
+\bluetext{We have revised the contribution statement and added related citations \cite{torres2002interior,torres2002interior1}.}
+
+% Print the bibliography cited in this response section.
+\printsubbib
+
+% --- Comment 2 --------------------------------------------------------------
+\CommentBox{Comment 2:}{Please provide a manually formatted reference example if needed.}
+
+\bluetext{A manual reference can be inserted with the custom \texttt{reference} environment and cross-referenced with \texttt{\textbackslash ref}, for example Ref.~\ref{torres2002interior-manual}.}
+
+\begin{reference}
+	\item \label{torres2002interior-manual} G. L. Torres and V. H. Quintana, ``An interior-point method for nonlinear optimal power flow using voltage rectangular coordinates,'' \textit{IEEE Transactions on Power Systems}, vol. 13, no. 4, pp. 1211--1218, 2002.
+\end{reference}
+
+% ---------------------------------------------------------------------------
+% Reviewer response
+% ---------------------------------------------------------------------------
+\ReplyTarget{Reviewer 1}
+\OverallComment{Overall comment from Reviewer 1.}
+
+\bluetext{We thank the reviewer for the careful reading and constructive comments.}
+
+% --- Comment 1 --------------------------------------------------------------
+\CommentBox{Comment 1:}{Reviewer comment text.}
+
+\bluetext{Our response to this comment.}
+
+\noindent\textbf{END OF REPLY}
+
+\end{document}
