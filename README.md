@@ -26,16 +26,32 @@ The template supports both XeLaTeX and pdfLaTeX. XeLaTeX is the default and is r
 
 Edit [PaperReplyTemplate.tex](PaperReplyTemplate.tex), then run:
 
+macOS / Linux:
+
 ```bash
 ./scripts/build-xelatex.sh
+```
+
+Windows:
+
+```bat
+scripts\build-xelatex.bat
 ```
 
 The generated file is `PaperReplyTemplate.pdf`.
 
 To compile with pdfLaTeX:
 
+macOS / Linux:
+
 ```bash
 ./scripts/build-pdflatex.sh
+```
+
+Windows:
+
+```bat
+scripts\build-pdflatex.bat
 ```
 
 Both scripts run the required bibliography build sequence:
@@ -46,9 +62,18 @@ LaTeX engine -> biber -> LaTeX engine -> LaTeX engine
 
 To compile another main file, pass the file name without `.tex`:
 
+macOS / Linux:
+
 ```bash
 ./scripts/build-xelatex.sh MyReply
 ./scripts/build-pdflatex.sh MyReply
+```
+
+Windows:
+
+```bat
+scripts\build-xelatex.bat MyReply
+scripts\build-pdflatex.bat MyReply
 ```
 
 ## Template Usage
@@ -98,7 +123,9 @@ You can refer to a manual reference with `\ref{my-reference}`.
 ├── ReviewResponse.cls          # Custom response template class
 ├── ref.bib                     # Bibliography database
 ├── scripts/
+│   ├── build-xelatex.bat       # Windows XeLaTeX + Biber build script
 │   ├── build-xelatex.sh        # XeLaTeX + Biber build script
+│   ├── build-pdflatex.bat      # Windows pdfLaTeX + Biber build script
 │   └── build-pdflatex.sh       # pdfLaTeX + Biber build script
 └── README.md
 ```
