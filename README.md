@@ -4,6 +4,8 @@ A LaTeX template for writing point-by-point responses to editors and reviewers.
 
 该仓库提供一个审稿回复模板，适合撰写 editor / reviewer 的逐条回复。模板内置回复对象标题栏、总体意见框、逐条意见框、蓝色回复文本以及按回复对象分组的参考文献。
 
+![Paper reply template preview](assets/readme-preview.png)
+
 ## Features
 
 - Point-by-point response layout for editors and reviewers
@@ -121,6 +123,8 @@ You can refer to a manual reference with `\ref{my-reference}`.
 .
 ├── PaperReplyTemplate.tex      # Main example document
 ├── ReviewResponse.cls          # Custom response template class
+├── assets/
+│   └── readme-preview.png      # README preview image
 ├── ref.bib                     # Bibliography database
 ├── scripts/
 │   ├── build-xelatex.bat       # Windows XeLaTeX + Biber build script
